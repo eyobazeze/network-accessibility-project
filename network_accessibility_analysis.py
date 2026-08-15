@@ -117,16 +117,59 @@ print(f"  ✓ Mean penalty ratio: {pop_grid['network_penalty_ratio'].mean():.2f}
 # Map it
 print("STEP 6: Generating comparison map...")
 
-fig, axes = plt.subplots(1, 2, figsize=(16, 8))
+import contextily as cx
 
-pop_grid.plot(column="straight_line_distance_m", cmap="YlOrRd", legend=True, ax=axes[0], markersize=15)
-axes[0].set_title("Straight-Line Distance to Nearest Hospital/School (m)")
+fig, axes = plt.subplots(1, 2, figsize=(16, 8), facecolor="#1a1a2e")
 
-pop_grid.plot(column="network_distance_m", cmap="YlOrRd", legend=True, ax=axes[1], markersize=15)
-axes[1].set_title("Real Network-Based Walking Distance (m)")
+titles = [
+    "Straight-Line Distance to Nearest Hospital/School",
+    "Real Network-Based Walking Distance"
+]
+columns = ["straight_line_distance_m", "network_distance_m"]
 
-plt.tight_layout()
-plt.savefig(OUTPUT_DIR / "network_vs_straightline_comparison.png", dpi=150)
-print(f"  ✓ Map saved → {OUTPUT_DIR / 'network_vs_straightline_comparison.png'}")
+# Shared color scale so the two panels are visually comparable —
+# without this, the "penalty" wouldn't be visible at a glance
+vmax = max(pop_grid["straight_line_distance_m"].max(), pop_grid["network_distance_m"].max())
+
+for ax, col, title in zip(axes, columns, titles):
+    ax.set_facecolor("#1a1a2e")
+    pop_grid.to_crs("EPSG:3857").plot(
+        column=col, cmap="YlOrRd", markersize=18, alpha=0.85,
+        vmin=0, vmax=vmax, ax=ax, legend=False
+    )
+    try:
+        cx.add_basemap(ax, source=cx.providers.CartoDB.DarkMatter, zoom=12)
+    except Exception as e:
+        print(f"  ⚠ Basemap failed to load ({e}) — continuing without it")
+    ax.set_title(title, color="white", fontsize=13, fontweight="bold", pad=20)
+    ax.set_axis_off()  # raw UTM tick labels aren't meaningful to viewers
+
+# Single shared colorbar instead of two separate ones — cleaner and reinforces
+# that both panels are on the same scale
+sm = plt.cm.ScalarMappable(cmap="YlOrRd", norm=plt.Normalize(vmin=0, vmax=vmax))
+sm.set_array([])
+cbar = fig.colorbar(sm, ax=axes, orientation="horizontal", fraction=0.04, pad=0.06)
+cbar.set_label("Walking distance to nearest hospital/school (m)", color="white", fontsize=10)
+cbar.ax.xaxis.set_tick_params(color="white")
+plt.setp(plt.getp(cbar.ax.axes, "xticklabels"), color="white")
+
+fig.subplots_adjust(top=0.78, bottom=0.14)
+
+fig.text(0.5, 0.97, "Healthcare & School Accessibility — Addis Ababa, Ethiopia",
+          ha="center", va="top", color="white", fontsize=16, fontweight="bold")
+
+mean_penalty = pop_grid["network_penalty_ratio"].mean()
+fig.text(0.5, 0.905,
+    f"Real walking routes average {mean_penalty:.2f}x longer than straight-line distance",
+    ha="center", va="top", color="#e63946", fontsize=13, fontweight="bold")
+
+fig.text(0.5, 0.02,
+    "Data: OpenStreetMap | Analysis: OSMnx, NetworkX, GeoPandas | Author: Eyob Azeze Negussie",
+    ha="center", va="bottom", color="#888", fontsize=9)
+
+map_path = OUTPUT_DIR / "network_vs_straightline_comparison.png"
+plt.savefig(map_path, dpi=150, pad_inches=0.15, facecolor="#1a1a2e", edgecolor="none")
+plt.close()
+print(f"  ✓ Map saved → {map_path}")
 
 pop_grid.to_file(OUTPUT_DIR / "network_accessibility_results.geojson", driver="GeoJSON")
