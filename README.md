@@ -25,7 +25,7 @@ This project measures accessibility to healthcare and education facilities acros
 
 ### A robustness check worth noting
 
-I ran this analysis at two different resolutions — first against 10 sub-city centroids, then against the full 2,147-point population grid. The penalty ratio held remarkably steady (1.54x vs. 1.52x) across both, suggesting this "network penalty" is a fairly consistent structural property of Addis Ababa's street layout, not an artifact of which points happen to get sampled. The *absolute* distances, however, differed substantially (571m vs. 1,388m mean straight-line distance) — the coarse sub-city version systematically underestimated real travel distances, since it only sampled a handful of relatively central points and missed the periphery entirely. This is a genuine methodological lesson: resolution matters much more for absolute accessibility numbers than it does for relative/ratio-based findings.
+I ran this analysis at two different resolutions, first against 10 sub-city centroids, then against the full 2,147-point population grid. The penalty ratio held remarkably steady (1.54x vs. 1.52x) across both, suggesting this "network penalty" is a fairly consistent structural property of Addis Ababa's street layout, not an artifact of which points happen to get sampled. The *absolute* distances, however, differed substantially (571m vs. 1,388m mean straight-line distance), the coarse sub-city version systematically underestimated real travel distances, since it only sampled a handful of relatively central points and missed the periphery entirely. This is a genuine methodological lesson: resolution matters much more for absolute accessibility numbers than it does for relative/ratio-based findings.
 
 ## Methodology
 
