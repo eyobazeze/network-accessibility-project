@@ -29,11 +29,11 @@ I ran this analysis at two different resolutions, first against 10 sub-city cent
 
 ## Methodology
 
-1. **Street network** — Pulled Addis Ababa's full pedestrian-accessible street network from OpenStreetMap via OSMnx (`network_type="walk"`)
-2. **Destinations** — Hospitals and schools identified via OSM amenity tags (`amenity=hospital`, `amenity=school`), reprojected to a metric CRS before computing centroids for polygon-based features
-3. **Origins** — Reused the same 500m population analysis grid from the transit accessibility project, ensuring both projects are directly comparable
-4. **Network distance** — Computed via multi-source Dijkstra shortest-path search (`networkx.multi_source_dijkstra_path_length`) from every origin to its nearest hospital or school, following actual street geometry
-5. **Straight-line comparison** — Computed Euclidean distance from each origin to its nearest destination, for direct comparison against the network-based figure
+1. **Street network**: Pulled Addis Ababa's full pedestrian-accessible street network from OpenStreetMap via OSMnx (`network_type="walk"`)
+2. **Destinations**: Hospitals and schools identified via OSM amenity tags (`amenity=hospital`, `amenity=school`), reprojected to a metric CRS before computing centroids for polygon-based features
+3. **Origins**: Reused the same 500m population analysis grid from the transit accessibility project, ensuring both projects are directly comparable
+4. **Network distance**: Computed via multi-source Dijkstra shortest-path search (`networkx.multi_source_dijkstra_path_length`) from every origin to its nearest hospital or school, following actual street geometry
+5. **Straight-line comparison**: Computed Euclidean distance from each origin to its nearest destination, for direct comparison against the network-based figure
 
 **Coordinate Reference System:** EPSG:32637 (UTM Zone 37N) for accurate metric distance calculations.
 
