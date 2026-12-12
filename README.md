@@ -81,7 +81,7 @@ open outputs/network_vs_straightline_comparison.png
 
 ## Project Context
 
-Second in a two-part spatial analysis series examining transit and service accessibility in Addis Ababa, applying two distinct methods — buffer-based accessibility and network-based accessibility — to related questions about who is and isn't well-served by the city's infrastructure.
+Second in a two-part spatial analysis series examining transit and service accessibility in Addis Ababa, applying two distinct methods, buffer-based accessibility and network-based accessibility, to related questions about who is and isn't well-served by the city's infrastructure.
 
 **Related:**
 - [Transit Access & Underserved Areas — Addis Ababa](https://github.com/eyobazeze/urban-analytics-projects)
