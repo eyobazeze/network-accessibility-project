@@ -1,4 +1,4 @@
-# 🏥 Network-Based Healthcare & School Accessibility, Addis Ababa
+# Network-Based Healthcare & School Accessibility, Addis Ababa
 
 **How much farther is the real walk to a hospital or school than the straight-line distance suggests?**
 
