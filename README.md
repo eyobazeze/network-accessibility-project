@@ -1,12 +1,12 @@
 # Network-Based Healthcare & School Accessibility, Addis Ababa
 
-**How much farther is the real walk to a hospital or school than the straight-line distance suggests?**
+How much farther is the real walk to a hospital or school than the straight-line distance suggests?
 
 ---
 
 ## Overview
 
-This project measures accessibility to healthcare and education facilities across Addis Ababa using real street-network walking distance, rather than the straight-line ("as the crow flies") distance most simple accessibility analyses rely on. It's a companion project to my [transit accessibility analysis](https://github.com/eyobazeze/urban-analytics-projects), applying a different analytical method — network analysis instead of buffer analysis — to a related question: who is actually within reasonable reach of essential services?
+This project measures accessibility to healthcare and education facilities across Addis Ababa using real street-network walking distance, rather than the straight-line ("as the crow flies") distance most simple accessibility analyses rely on. It's a companion project to my [transit accessibility analysis](https://github.com/eyobazeze/urban-analytics-projects), applying a different analytical method, network analysis instead of buffer analysis, to a related question: who is actually within reasonable reach of essential services?
 
 ## Key Findings
 
